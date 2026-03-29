@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Candy Shop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== BODY ===== */
+body{
+margin:0;
+font-family:'Kanit',sans-serif;
+background:linear-gradient(180deg,#ffd6ec,#fff0f8,#ffffff);
+text-align:center;
+overflow-x:hidden;
+}
+
+/* glow bg */
+body::before{
+content:"";
+position:fixed;
+width:400px;
+height:400px;
+background:#ff9ed1;
+filter:blur(150px);
+top:-150px;
+left:-120px;
+z-index:-1;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+position:sticky;
+top:0;
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(18px);
+padding:16px;
+font-family:'Mali';
+color:#ff4fa3;
+font-weight:600;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+/* ===== CONTAINER ===== */
+.container{
+max-width:430px;
+margin:auto;
+padding:30px 20px;
+animation:fadeUp .7s ease;
+}
+
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(25px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* ===== LOGO ===== */
+.logo{
+width:120px;
+height:120px;
+border-radius:50%;
+object-fit:cover;
+box-shadow:0 12px 30px rgba(0,0,0,.2);
+transition:.4s;
+}
+.logo:hover{transform:scale(1.08);}
+
+h1{
+font-family:'Mali';
+color:#ff4fa3;
+margin:10px 0;
+}
+
+/* ===== PRODUCT GRID ===== */
+.products{
+display:grid;
+gap:18px;
+margin-top:25px;
+}
+
+/* ===== CARD ===== */
+.card{
+background:rgba(255,255,255,.9);
+border-radius:26px;
+padding:18px;
+box-shadow:0 12px 28px rgba(0,0,0,.12);
+transition:.35s;
+cursor:pointer;
+animation:fadeUp .8s ease;
+}
+
+.card:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 18px 40px rgba(255,79,163,.25);
+}
+
+.card img{
+width:100%;
+border-radius:18px;
+}
+
+.card h3{
+font-family:'Mali';
+color:#ff4fa3;
+margin:10px 0 5px;
+}
+
+.price{
+color:#666;
+font-weight:600;
+}
+
+/* ===== BUY BUTTON FLOAT ===== */
+.buy-btn{
+margin-top:12px;
+padding:12px;
+border-radius:20px;
+border:none;
+color:white;
+font-weight:600;
+background:linear-gradient(135deg,#ff7ac3,#ff4fa3);
+box-shadow:0 6px 15px rgba(255,79,163,.4);
+cursor:pointer;
+transition:.25s;
+}
+
+.buy-btn:hover{
+transform:scale(1.05);
+}
+
+/* ===== POPUP ===== */
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.4);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.popup-box{
+background:white;
+padding:25px;
+border-radius:24px;
+width:85%;
+max-width:320px;
+animation:fadeUp .3s ease;
+}
+
+.order{
+margin-top:15px;
+padding:14px;
+border:none;
+border-radius:20px;
+background:#ff4fa3;
+color:white;
+font-weight:600;
+width:100%;
+cursor:pointer;
+}
+
+.close{
+margin-top:10px;
+background:none;
+border:none;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">🍭 Candy Shop</div>
+
+<div class="container">
+
+<img class="logo" src="663BD7F6-F626-4873-BCE0-819856CFC4B8.jpeg">
+
+<h1>Choose your item</h1>
+
+<div class="products">
+
+<!-- PRODUCT -->
+<div class="card" onclick="openOrder('เติมโรบัค')">
+<img src="663BD7F6-F626-4873-BCE0-819856CFC4B8.jpeg">
+<h3>เติมโรบัค</h3>
+<p class="price">เริ่มต้น 199฿</p>
+<button class="buy-btn">สั่งซื้อทันที</button>
+</div>
+
+<div class="card" onclick="openOrder('รหัสเกม')">
+<img src="663BD7F6-F626-4873-BCE0-819856CFC4B8.jpeg">
+<h3>รหัสเกม</h3>
+<p class="price">เริ่มต้น 259฿</p>
+<button class="buy-btn">สั่งซื้อทันที</button>
+</div>
+
+<div class="card" onclick="openOrder('Netflix Premium')">
+<img src="663BD7F6-F626-4873-BCE0-819856CFC4B8.jpeg">
+<h3>Netflix Premium</h3>
+<p class="price">299฿</p>
+<button class="buy-btn">สั่งซื้อทันที</button>
+</div>
+
+</div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+<div class="popup-box">
+<h3 id="productName"></h3>
+
+<button class="order" onclick="sendOrder()">สั่งซื้อผ่าน LINE</button>
+<button class="close" onclick="closePopup()">ยกเลิก</button>
+</div>
+</div>
+
+<script>
+
+let selectedProduct="";
+
+function openOrder(product){
+selectedProduct = product;
+document.getElementById("productName").innerText =
+"ต้องการสั่ง: "+product;
+document.getElementById("popup").style.display="flex";
+}
+
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+
+function sendOrder(){
+let message = encodeURIComponent("สนใจสินค้า: "+selectedProduct);
+window.open("https://line.me/ti/p/glZBiX3z89?text="+message);
+}
+
+</script>
+
+</body>
+</html>
