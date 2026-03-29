@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>สินค้า</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600&family=Kanit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ===== Animation ===== */
+@keyframes fadeUp{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+body{
+margin:0;
+background:#ffd6ec;
+font-family:'Kanit',sans-serif;
+text-align:center;
+animation:fadeUp .6s ease;
+}
+
+.container{
+max-width:400px;
+margin:auto;
+padding:30px 20px;
+}
+
+h1{
+color:#ff4fa3;
+font-family:'Mali',cursive;
+}
+
+h3{
+font-family:'Mali',cursive;
+color:#ff6bb5;
+}
+
+/* ===== การ์ดสินค้า ===== */
+.product-card{
+background:white;
+border-radius:22px;
+padding:15px;
+margin-bottom:22px;
+box-shadow:0 8px 18px rgba(0,0,0,.12);
+transition:.25s;
+}
+
+.product-card:hover{
+transform:translateY(-5px);
+}
+
+.product-img{
+width:100%;
+border-radius:15px;
+}
+
+.desc{
+margin-top:10px;
+color:#444;
+}
+
+/* ===== ปุ่มสั่งซื้อ ===== */
+.buy-btn{
+margin-top:12px;
+padding:12px;
+border:none;
+border-radius:14px;
+background:linear-gradient(135deg,#ff7ac3,#ff4fa3);
+color:white;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+box-shadow:0 6px 14px rgba(0,0,0,.2);
+transition:.2s;
+}
+
+.buy-btn:active{
+transform:scale(.92);
+}
+
+/* ===== ปุ่มกลับ ===== */
+.button{
+display:block;
+margin-top:25px;
+padding:16px;
+border-radius:20px;
+background:white;
+text-decoration:none;
+color:#ff4fa3;
+font-weight:500;
+box-shadow:0 6px 15px rgba(0,0,0,0.1);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>เติมเกม</h1>
+
+<!-- ===== สินค้า 1 ===== -->
+<div class="product-card">
+<img class="product-img" src="663BD7F6-F626-4873-BCE0-819856CFC4B8.jpeg?v=2">
+<h3>เติม Robux 400</h3>
+<p class="desc">ราคา 199฿</p>
+
+<button class="buy-btn"
+onclick="orderNow('เติม Robux 400 ราคา 199฿')">
+🛒 สั่งซื้อทันที
+</button>
+</div>
+
+<!-- ===== สินค้า 2 ===== -->
+<div class="product-card">
+<img class="product-img" src="663BD7F6-F626-4873-BCE0-819856CFC4B8.jpeg?v=2">
+<h3>เติม Robux 800</h3>
+<p class="desc">ราคา 259฿</p>
+
+<button class="buy-btn"
+onclick="orderNow('เติม Robux 800 ราคา 259฿')">
+🛒 สั่งซื้อทันที
+</button>
+</div>
+
+<!-- ===== สินค้า 3 ===== -->
+<div class="product-card">
+<img class="product-img" src="663BD7F6-F626-4873-BCE0-819856C4B8.jpeg?v=2">
+<h3>เติม Robux 1700</h3>
+<p class="desc">ราคา 299฿</p>
+
+<button class="buy-btn"
+onclick="orderNow('เติม Robux 1700 ราคา 299฿')">
+🛒 สั่งซื้อทันที
+</button>
+</div>
+
+<a class="button" href="index.html">⬅ กลับหน้าหลัก</a>
+
+</div>
+
+<!-- ===== SMART ORDER SYSTEM ===== -->
+<script>
+function orderNow(product){
+let message = encodeURIComponent(
+"สวัสดีค่ะ สนใจสั่งสินค้า:\n" + product
+);
+window.open(
+"https://line.me/ti/p/glZBiX3z89?text=" + message
+);
+}
+</script>
+
+</body>
+</html>
